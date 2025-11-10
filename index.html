@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Provinces + Math Operations</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provinces and Calculator</title>
     <style>
         body {
             background-color: rgb(0, 21, 255);
@@ -15,13 +17,30 @@
             gap: 20px;
             justify-content: space-between;
         }
-        .province {
+        .province, .calc-container {
             padding: 15px;
             border-radius: 10px;
             width: 45%;
+            margin-bottom: 30px;
+        }
+        .place {
+            margin-top: 10px;
+            border-radius: 10px;
+            padding: 50px;
+            color: white;
+        }
+        img {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+            margin-top: 10px;
         }
         .hidden {
             display: none;
+            margin-top: 10px;
+            font-weight: bold;
+            color: darkblue;
         }
         button {
             margin-top: 10px;
@@ -36,56 +55,61 @@
         button:hover {
             background-color: darkred;
         }
-
-    
-        #mathBox {
-            border: 2px solid #555;
-            border-radius: 10px;
-            padding: 20px;
-            margin: 20px auto;
-            width: 350px;
+        .calc-container {
             background-color: white;
-            text-align: center;
             color: black;
+            text-align: center;
+            border: 2px solid #555;
         }
-
     </style>
 </head>
 <body>
 
+    <h1 style="text-align:center; color:white;">Provinces of Nepal & Calculator</h1>
+
     <div class="container">
 
-    
-        <div class="Province1" id="Province1" style="background-color: #ff9999; padding:70px; margin-bottom:50px;">Koshi
-            <div style="background-color: #0047ab; color:white; padding:25px;">Itahari</div>
-            <div style="background-color: #ff0000; color:white; padding:25px;">Dharan</div>
+        <!-- Province 1 -->
+        <div class="Province1" style="background-color: #ff9999; padding:70px;">Koshi
+            <div class="place1" style="background-color: #0047ab; color:rgb(255, 255, 255); padding:25px;">Itahari</div>
+            <div class="place2" style="background-color: #ff0000; color:rgb(255, 255, 255); padding:25px;">Dharan</div>
             <p class="hidden msg1">It is such a good place </p>
             <button onclick="changeDivColor('Province1')">Change My Color</button>
         </div>
 
-    
-        <div class="Province3" id="Province3" style="background-color: #99f0ff; padding:100px; margin-bottom:50px;">Bagmati
-            <div style="background-color: #003399; color:white; padding:50px;">Bhaktapur</div>
-            <div style="background-color: #ffffff; color:black; padding:50px;">Lalitpur</div>
-            <p id="msg2" class="hidden">Capital of Nepal</p>
+        <!-- Province 3 -->
+        <div class="Province3" style="background-color: #99f0ff; padding:100px;">Bagmati
+            <div class="place1" style="background-color: #003399; color:white; padding:50px;">Bhaktapur</div>
+            <div class="place2" style="background-color: #ffffff; color:black; padding:50px;">Lalitpur</div>
+            <p id="msg2" class="hidden"> Capital of Nepal </p>
             <button onclick="showMessage('msg2')">Show Message</button>
         </div>
 
-
-        <div class="Province5" id="Province5" style="background-color: #99ccff; padding:80px; margin-bottom:40px;">Lumbini
-            <div style="background-color: #da291c; color:white; padding:20px;">Butwal</div>
-            <div style="background-color: #6cabdd; color:white; padding:30px;">Dang</div>
-            <p id="msg3">Lord Buddha was born here</p>
-            <button id="toggleBtn3" onclick="toggleMessage('msg3', 'toggleBtn3')">Hide Message</button>
+        <!-- Province 5 -->
+        <div class="Province5" style="background-color: #99ccff; padding:80px;">Lumbini
+            <div class="place1" style="background-color: #da291c; color:white; padding:20px;">Butwal</div>
+            <div class="place2" style="background-color: #6cabdd; color:white; padding:30px;">Dang</div>
+            <p id="msg3" class="hidden">Lord Buddha was born here</p>
+            <button id="toggleBtn3" onclick="toggleMessage('msg3', 'toggleBtn3')">Show Message</button>
         </div>
 
-    
-        <div class="Province4" id="Province4" style="background-color: #ffcc99; padding:110px; margin-bottom:110px;">Gandaki
-            <div style="background-color: #003366; color:white; padding:70px;">Pokhara</div>
-            <div style="background-color: #ff6600; color:white; padding:35px;">Baglung</div>
-            <p id="msg4" class="hidden">City of Tourist locates here</p>
-            <img id="img4" src="/Users/niri/Downloads/Pokhara.jpg" width="200" style="border-radius: 10px;">
+        <!-- Province 4 -->
+        <div class="Province4" style="background-color: #ffcc99; padding:110px;">Gandaki
+            <div class="place1" style="background-color: #003366; color:white; padding:70px;">Pokhara</div>
+            <div class="place2" style="background-color: #ff6600; color:white; padding:35px;">Baglung</div>
+            <p id="msg4" class="hidden"> City of Tourist locates here </p>
+            <img id="img4" src="/Users/niri/Downloads/Pokhara.jpg" alt="Pokhara Image">
             <button onclick="changeImage('img4')">Change Image</button>
+        </div>
+
+       
+        <div class="calc-container">
+            <h2>Simple Calculator</h2>
+            <p id="calcResult">Click a button to see the result of 5 and 6.</p>
+            <button onclick="toggleCalculation('sum')">Sum</button>
+            <button onclick="toggleCalculation('sub')">Subtraction</button>
+            <button onclick="toggleCalculation('mul')">Multiplication</button>
+            <button onclick="toggleCalculation('div')">Division</button>
         </div>
 
     </div>
@@ -94,64 +118,94 @@
         <button onclick="changeBackground()">Change Page Background</button>
     </div>
 
+    <script>
+        let toggleImage = false;
+        let calcVisible = {
+            sum: false,
+            sub: false,
+            mul: false,
+            div: false
+        };
 
-    <h1 style="text-align:center; margin-top:40px;">Nirishma Shahi</h1>
+        function changeDivColor(id) {
+            const colors = ['#FFD700', '#FF69B4', '#00FA9A', '#1E90FF', '#FF4500'];
+            const random = colors[Math.floor(Math.random() * colors.length)];
+            document.querySelector(`.${id}`).style.backgroundColor = random;
+        }
 
-    <div id="mathBox">
-        <p id="mathResult">Click a button to perform a calculation (Numbers: 5 and 6)</p>
-        <button onclick="showSum()">Sum ( + )</button>
-        <button onclick="showSub()">Subtraction ( - )</button>
-        <button onclick="showMul()">Multiplication ( × )</button>
-    </div>
+        function showMessage(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
 
-<script>
-    let toggleImage = false;
-    const a = 5;
-    const b = 6;
+        function toggleMessage(id, btnId) {
+            const msg = document.getElementById(id);
+            const btn = document.getElementById(btnId);
+            if (msg.classList.contains('hidden')) {
+                msg.classList.remove('hidden');
+                btn.textContent = "Hide Message";
+            } else {
+                msg.classList.add('hidden');
+                btn.textContent = "Show Message";
+            }
+        }
 
-    
-    function changeDivColor(id) {
-        const colors = ['#FFD700', '#FF69B4', '#00FA9A', '#1E90FF', '#FF4500'];
-        document.getElementById(id).style.backgroundColor =
-            colors[Math.floor(Math.random() * colors.length)];
-    }
+        function changeImage(id) {
+            const img = document.getElementById(id);
+            if (toggleImage) {
+                img.src = "/Users/niri/Downloads/PGSLOGO.png";
+            } else {
+                img.src = "/Users/niri/Downloads/LOGO.png";
+            }
+            toggleImage = !toggleImage;
+        }
 
-    function showMessage(id) {
-        document.getElementById(id).classList.remove('hidden');
-    }
+        function changeBackground() {
+            const colors = ['#fffacd', '#d1f7ff', '#f0fff0', '#f5f5dc', '#ffefd5'];
+            document.body.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        }
 
-    function toggleMessage(id, btnId) {
-        const msg = document.getElementById(id);
-        const btn = document.getElementById(btnId);
-        msg.classList.toggle('hidden');
-        btn.textContent = msg.classList.contains('hidden') ? "Show Message" : "Hide Message";
-    }
+        function toggleCalculation(type) {
+            const result = document.getElementById('calcResult');
+            const a = 5;
+            const b = 6;
 
-    function changeImage(id) {
-        const img = document.getElementById(id);
-        img.src = toggleImage ? "/Users/niri/Downloads/PGSLOGO.png" : "/Users/niri/Downloads/LOGO.png";
-        toggleImage = !toggleImage;
-    }
+            if(type === 'sum') {
+                if(!calcVisible.sum) {
+                    result.textContent = `Sum: ${a} + ${b} = ${a+b}`;
+                } else {
+                    result.textContent = "Click a button to see the result of 5 and 6.";
+                }
+                calcVisible.sum = !calcVisible.sum;
+            }
 
-    function changeBackground() {
-        const colors = ['#fffacd', '#d1f7ff', '#f0fff0', '#f5f5dc', '#ffefd5'];
-        document.body.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-    }
+            if(type === 'sub') {
+                if(!calcVisible.sub) {
+                    result.textContent = `Subtraction: ${a} - ${b} = ${a-b}`;
+                } else {
+                    result.textContent = "Click a button to see the result of 5 and 6.";
+                }
+                calcVisible.sub = !calcVisible.sub;
+            }
 
+            if(type === 'mul') {
+                if(!calcVisible.mul) {
+                    result.textContent = `Multiplication: ${a} * ${b} = ${a*b}`;
+                } else {
+                    result.textContent = "Click a button to see the result of 5 and 6.";
+                }
+                calcVisible.mul = !calcVisible.mul;
+            }
 
-    function showSum() {
-        document.getElementById("mathResult").textContent = `The sum of ${a} + ${b} = ${a + b}`;
-    }
-
-    function showSub() {
-        document.getElementById("mathResult").textContent = `The subtraction of ${a} - ${b} = ${a - b}`;
-    }
-
-    function showMul() {
-        document.getElementById("mathResult").textContent = `The multiplication of ${a} × ${b} = ${a * b}`;
-    }
-
-</script>
+            if(type === 'div') {
+                if(!calcVisible.div) {
+                    result.textContent = `Division: ${a} / ${b} = ${(a/b).toFixed(2)}`;
+                } else {
+                    result.textContent = "Click a button to see the result of 5 and 6.";
+                }
+                calcVisible.div = !calcVisible.div;
+            }
+        }
+    </script>
 
 </body>
 </html>
