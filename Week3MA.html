@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReceiptSaver</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body { font-family: Arial; background: #fdf6f9; margin: 0; padding: 0; }
+
+    .navbar { 
+      background: #ffd9e8; 
+      padding: 10px; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+    }
+
+    .menu-icon { font-size: 26px; cursor: pointer; display: none; }
+
+    .nav-links { 
+      padding: 10px; 
+      display: none; 
+      flex-direction: column; /* COLUMN layout */
+    }
+
+    .nav-links a { 
+      display: block;       /* each link in new line */
+      padding: 8px 0; 
+      text-decoration: none; 
+      color: #444; 
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV BAR -->
+  <nav class="navbar">
+    <div class="logo">ReceiptSaver</div>
+    <div class="menu-icon">&#9776;</div>
+  </nav>
+
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Add Receipt</a>
+    <a href="#">Search</a>
+    <a href="#">Settings</a>
+  </div>
+
+  <script src="w3MA.js"></script>
+</body>
+</html>
