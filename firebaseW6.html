@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Receipt Saver</title>
+  <style>
+    body { font-family: Arial; margin: 20px; background: #ffe6f2; }
+    input, button { padding: 8px; margin-right: 10px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; }
+    button { background: #ff66a3; color: white; border: none; cursor: pointer; }
+    button:hover { background: #e05590; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #fff; border-radius: 10px; }
+    th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+    th { background: #ffd9ec; }
+    td button { padding: 5px 10px; margin-left: 5px; }
+  </style>
+</head>
+
+<body>
+  <h2>Receipt Saver</h2>
+
+  <input type="text" id="titleInput" placeholder="Receipt Name">
+  <input type="date" id="dateInput">
+  <input type="text" id="amountInput" placeholder="Amount">
+  <button id="addBtn">Add Receipt</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Receipt Name</th>
+        <th>Amount</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <script type="module" src="W6app.js"></script>
+</body>
+</html>
